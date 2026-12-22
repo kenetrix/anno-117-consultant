@@ -15,7 +15,7 @@ jobs:
       TAG: ${{ github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check version and changelog
         run: |
@@ -26,8 +26,9 @@ jobs:
           New-Item target\package -ItemType Directory -Force | Out-Null
           Set-Content target\release-notes.md $notes
 
+      # Same profile as the build, so that the dependencies are only compiled once
       - name: Test
-        run: cargo test --lib --locked
+        run: cargo test --lib --release --locked
 
       - name: Build
         run: cargo build --release --locked
