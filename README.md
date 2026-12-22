@@ -23,7 +23,7 @@ The app is read-only. It does not change your game or savegames, opens no port a
 
 You need Windows 10 or 11 with [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) (included in Windows 11) and an installed copy of the game.
 
-1. Download the [latest release](../../releases/latest), unzip it and start `Anno 117 - Consultant.exe`. It finds the game and your savegames on its own.
+1. Download `Anno-117-Consultant.exe` from the [latest release](../../releases/latest) and start it. It finds the game and your savegames on its own.
 2. For live data, open Ubisoft Connect → Anno 117 → Properties, add the launch argument `/pipe` and restart the game.
 
 Without `/pipe`, the app uses your latest savegame.

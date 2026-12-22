@@ -23,7 +23,7 @@ jobs:
           if ((Get-Content Cargo.toml) -cnotcontains "version = `"$version`"") { throw "Cargo.toml does not have version $version" }
           $notes = [regex]::Match((Get-Content CHANGELOG.md -Raw), "(?ms)^## $([regex]::Escape($version))\s*?`$(.*?)(?=^## |\z)").Groups[1].Value.Trim()
           if (-not $notes) { throw "CHANGELOG.md has no entry for $version" }
-          New-Item target\package -ItemType Directory -Force | Out-Null
+          New-Item target -ItemType Directory -Force | Out-Null
           Set-Content target\release-notes.md $notes
 
       # Same profile as the build, so that the dependencies are only compiled once
@@ -33,11 +33,7 @@ jobs:
       - name: Build
         run: cargo build --release --locked
 
-      - name: Package
-        run: |
-          Copy-Item target\release\anno-consultant.exe "target\package\Anno 117 - Consultant.exe"
-          Copy-Item LICENSE, ui\fonts\OFL-*.txt target\package
-          Compress-Archive target\package\* "target\Anno-117-Consultant-$env:TAG.zip"
-
       - name: Publish
-        run: gh release create $env:TAG "target/Anno-117-Consultant-$env:TAG.zip" --title $env:TAG --notes-file target/release-notes.md --verify-tag
+        run: |
+          Copy-Item target\release\anno-consultant.exe target\Anno-117-Consultant.exe
+          gh release create $env:TAG target/Anno-117-Consultant.exe --title $env:TAG --notes-file target/release-notes.md --verify-tag
