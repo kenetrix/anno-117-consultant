@@ -238,7 +238,7 @@ impl App {
         let (docs, games) = (&now.docs, count(&now.docs));
         let own = |k: &str| now.own.contains_key(k);
         let save = now.own.get("save");
-        json!({ "error": now.error, "searching": now.searching, "where": now.at, "searched": now.found.is_some(), "now": seconds(SystemTime::now()),
+        json!({ "version": env!("CARGO_PKG_VERSION"), "error": now.error, "searching": now.searching, "where": now.at, "searched": now.found.is_some(), "now": seconds(SystemTime::now()),
             "game": { "path": now.game.as_ref().map_or(String::new(), |g| text(&g.dir)), "own": own("game"), "ok": now.game.is_some(),
                 "found": places.games.iter().map(|p| json!({ "path": text(p) })).collect::<Vec<_>>() },
             "docs": { "path": text(docs), "own": own("docs"), "ok": games > 0, "games": games,
