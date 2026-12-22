@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anno 117 - Consultant</title><link rel="icon" href="/icon.png">
+<style>
+/* Colors based on the Anno 117 interface: Tyrian blue marble, pale gold, warm marble white; olive, ochre and terracotta as signals */
+@font-face{font-family:Cinzel;src:url(/fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(/fonts/alegreya-sans-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{color-scheme:dark;--bg:#151c29;--p:#222a38;--p2:#2e3747;--line:#465064;--t:#efe8dd;--m:#b4b3b1;--gold:#d9be88;--marble:#e6dccf;--ink:#1c2331;--red:#ee8263;--amb:#e3b341;--grn:#a6c24f;--blu:#9dbde0;--old:#d3a9dc;
+--cap:Cinzel,"Palatino Linotype",Georgia,serif;--meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M0 11h15V1H4v7h7V4.5H8M15 11h3' fill='none' stroke='%23d9be88' stroke-width='1.5'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(ellipse 75% 560px at 50% 0,#2d3b56,transparent) no-repeat;color:var(--t);font:17px/1.4 "Alegreya Sans","Segoe UI",system-ui,sans-serif;font-variant-numeric:lining-nums;word-spacing:.06em}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 20px 24px;background:var(--meander) 0 calc(100% - 4px)/18px 12px repeat-x,linear-gradient(#1a1e26,#222936);border-bottom:1px solid var(--gold)}
+h1{font:700 23px/1.1 var(--cap);margin:0;color:var(--gold)}h2{font:600 19px/1.25 var(--cap);margin:26px 0 10px;color:var(--gold);padding-bottom:5px;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--gold),transparent) 1}
+.st{display:flex;gap:7px;align-items:center;color:var(--m);font-size:15px}.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--m)}.dot.on{background:var(--grn)}.dot.warn{background:var(--amb)}
+main{max-width:1500px;margin:0 auto;padding:16px 20px 60px}
+nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:14px}
+button,select,input{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--line);border-radius:3px;padding:6px 11px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}nav button{font:600 15px/1.4 var(--cap);padding:8px 14px}nav button[aria-selected=true]{background:var(--marble);color:var(--ink);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--marble),inset 0 0 0 3px #a98d57}
+:focus-visible{outline:2px solid var(--blu);outline-offset:1px}
+.note{background:var(--p);border:1px solid var(--line);border-radius:3px;padding:12px 15px;margin-bottom:14px}.note b{color:var(--gold)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.kpi{background:var(--p);border:1px solid var(--line);border-radius:3px;padding:9px 15px;min-width:130px}.kpi span{display:block;color:var(--m);font-size:15px}.kpi b{font-size:22px;font-variant-numeric:lining-nums tabular-nums}
+.rec{display:grid;grid-template-columns:34px 1fr auto;gap:2px 12px;background:var(--p);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin-bottom:7px;align-items:start}
+.rec img,.rec .ph{width:34px;height:34px;grid-row:span 2}.rec h3{margin:0;font-size:17px}.rec p{margin:0;grid-column:2/4;color:#d9d3ca}
+.tag{font-size:14px;border-radius:4px;padding:1px 7px;white-space:nowrap;border:1px solid}.s3{color:var(--red)}.s2{color:var(--amb)}.s1{color:var(--blu)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--p);border-radius:3px}th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+thead th{border-bottom-color:var(--gold)}th{color:var(--m);font-weight:500;font-size:15px}th:first-child,td:first-child{text-align:left}td img{width:24px;height:24px;vertical-align:middle;margin-right:8px}
+.neg{color:var(--red)}.pos{color:var(--grn)}.mut{color:var(--m)}.bar{display:inline-block;width:80px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:7px}.bar i{display:block;height:100%;background:var(--grn)}
+.form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.form label{display:flex;flex-direction:column;gap:3px;color:var(--m);font-size:15px}.form input[type=number]{width:120px}
+td.hint{white-space:normal;min-width:180px;text-align:left}.chip{display:inline-block;background:var(--p2);border-radius:2px;padding:2px 8px;margin:0 5px 5px 0;font-size:15px}
+/* Values from the savegame (not live) */
+.old{color:var(--old)}.rec p .old{border-bottom:1px dashed var(--old)}.bdg{display:inline-block;font:500 13px/1.5 "Alegreya Sans","Segoe UI",sans-serif;color:var(--old);border:1px dashed var(--old);border-radius:4px;padding:0 6px;white-space:nowrap;vertical-align:middle}
+.kpi.sv{border:1px dashed var(--old)}.kpi.sv b{color:var(--old)}.kpi .bdg{display:inline-block;margin-left:7px;font-size:13px;color:var(--old)}td.sv,th.sv{background:#d3a9dc14}th.sv{color:var(--old)}.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.leg{color:var(--m);font-size:15px;margin:0 0 12px}
+/* Overview */
+.row{background:var(--p);border:1px solid var(--line);border-left:4px solid;border-radius:3px;margin-bottom:6px}.row.r3{border-left-color:var(--red)}.row.r2{border-left-color:var(--amb)}.row.r1{border-left-color:var(--blu)}
+.row summary{display:grid;grid-template-columns:30px 180px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;cursor:pointer;list-style:none}.row summary::-webkit-details-marker{display:none}.row summary:hover{background:var(--p2)}
+.row img,.row .ph{width:30px;height:30px}.row .do img{width:20px;height:20px}.row.r0{border-left-color:var(--grn)}.row .tags{color:var(--m);font-size:15px;align-items:center}.row p{margin:0;padding:2px 14px 12px 56px;max-width:80ch;color:#d9d3ca}.row p .old{border-bottom:1px dashed var(--old)}
+.sub{font-family:"Alegreya Sans","Segoe UI",sans-serif;font-weight:400;color:var(--m);font-size:15px}.more{margin:4px 0 8px}.seg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.seg [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+@media(max-width:620px){.row summary{grid-template-columns:30px 1fr auto}.row .do{grid-column:2/4;grid-row:2}.row p{padding-left:14px}}
+.hl{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}header{display:grid;grid-template-columns:1fr auto 1fr}.sh{justify-self:end;font-size:14px}.hv{display:flex;gap:4px 24px;justify-content:center}.hv span{color:var(--m);font-size:15px;white-space:nowrap}.hv b{color:var(--gold);font-size:22px;margin-left:6px;font-variant-numeric:lining-nums tabular-nums}@media(max-width:760px){header{grid-template-columns:1fr auto}.hv{grid-column:1/3;grid-row:2;flex-wrap:wrap}}
+
+.do img{width:20px;height:20px;vertical-align:-4px;margin:0 3px 0 6px}.new{font-size:13px;font-weight:600;background:var(--gold);color:var(--ink);border-radius:4px;padding:0 6px}.dot.red{background:var(--red)}.cols{display:grid;gap:0 28px}.cols>*{min-width:0}@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.side .row summary{grid-template-columns:30px minmax(0,1fr) auto}.side .row .do{grid-column:2/4;grid-row:2}.side .row summary{row-gap:2px}}.who{display:inline-flex;gap:8px;align-items:center;margin-top:8px}.row>.rt{border:0;margin:0;padding:0 14px 12px 56px;background:none}.do img:first-child{margin-left:0}.isles{gap:6px;margin-bottom:18px}.isles:empty{display:none}button:disabled{opacity:.45;cursor:default}.set{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;max-width:900px}.set h3{margin:0}.set code,.set small,.set .seg{grid-column:1/-1}.set code{overflow-wrap:anywhere}.set .seg{margin:4px 0 0}.sug{grid-column:1/-1;list-style:none;margin:6px 0 2px;padding:0}.sug li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:6px 0}.sug li+li{border-top:1px solid var(--line)}.sug code{flex:1 1 300px}.note.warn{border-color:var(--amb);border-left-width:4px}.note.warn>b{color:var(--amb)}.note code{font-size:1em}.steps{margin:8px 0 0;padding-left:22px}.steps li{padding:3px 0}.steps button{padding:2px 10px;margin-left:6px}.note summary{cursor:pointer;margin-top:6px;color:var(--gold)}.find{min-height:1.5em;overflow-wrap:anywhere;max-width:900px}.isles button{display:flex;gap:8px;align-items:center}.end{margin-top:16px}.done{color:var(--grn);margin:10px 0 0;font-size:15px}
+.rt{background:var(--p);border:1px solid var(--line);border-top:3px solid var(--grn);border-radius:3px;padding:9px 12px;margin-bottom:9px;font-size:14px}.rt.r3{border-top-color:var(--red)}.rt.r2{border-top-color:var(--amb)}.rt.r1{border-top-color:var(--blu)}.rt.nw{border-style:dashed;border-top-style:solid}
+.rt h3{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:8px}.rt h4{font-size:15px;font-weight:500;color:var(--m);margin:9px 0 3px}.rt ul{list-style:none;margin:0;padding:0}.rt li{display:grid;grid-template-columns:22px 1fr;gap:7px;padding:2px 0;line-height:1.35}.rt img{width:22px;height:22px}.rt h4.opt{color:var(--gold)}.rt .star{text-align:center}.rt small{display:block;color:var(--m);font-size:15px}.rt small.old{color:var(--old)}.rt small.s2{color:var(--amb)}.rt small.s3{color:var(--red)}.rts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 12px;align-items:start}
+.star{color:var(--gold);font-size:15px;white-space:nowrap}td.w{white-space:normal;min-width:150px}.l th,.l td{text-align:left}a{color:var(--blu)}.row p.ref{font-size:15px;color:var(--m);padding-top:0}td a{color:inherit;text-decoration-color:var(--line)}td a:hover{color:var(--blu)}
+/* Festivals, seasons, incidents */
+.fxs{display:flex;flex-wrap:wrap;gap:6px}.fx{--c:var(--grn);display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 6px;border-radius:99px;background:var(--p);border-color:color-mix(in srgb,var(--c) 55%,transparent);font-size:15px;line-height:1.5;max-width:100%}.fx.f2,.fxi.f2{--c:var(--amb)}.fx.f3,.fxi.f3{--c:var(--red)}.fx:hover,.fx[aria-expanded=true]{border-color:var(--c);background:var(--p2)}
+.fx img,.fx .ph{width:22px;height:22px;flex:none}.fx b{font-weight:600}.fx span:not(.ph){color:var(--c);white-space:nowrap}.fx small{color:var(--m);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fxi{--c:var(--grn);background:var(--p);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:3px;padding:8px 14px;margin-top:8px}.fxi p{margin:0;padding:2px 0;max-width:80ch}
+.cpn{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:15px;margin:6px 0}.cpn b{font-weight:600}.cpn button{font-size:14px;padding:1px 9px}
+</style></head><body>
+<header><div class="hl"><h1>Anno 117</h1><div class="st"><i class="dot" id="d1"></i><span id="t1">Verbinde …</span></div></div><div class="hv" id="hv"></div><div class="st sh"><i class="dot" id="d2"></i><span id="t2"></span></div></header>
+<main><div id="hint"></div>
+<nav role="tablist"><button role="tab" data-t="rec">Übersicht</button><button role="tab" data-t="goods">Waren</button><button role="tab" data-t="pop">Bevölkerung</button><button role="tab" data-t="plan">Rechner</button><button role="tab" data-t="spec">Spezialisten</button><button role="tab" data-t="land">Fruchtbarkeiten</button><button role="tab" data-t="god">Gottheiten</button><button role="tab" data-t="trade">Handelsrouten</button><button role="tab" data-t="set">Einstellungen</button></nav>
+<div class="seg isles" id="isles" role="group" aria-label="Insel"></div>
+<p class="leg" id="leg"></p><section id="view"></section></main>
+<script>
+let M,S,ST,tab='rec',isl='',filter='',planKey='',planIn={},planGoods={},planAll=false,gf='neg',more={todo:false,tips:false};const open=new Set(),LS=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},keep=()=>{try{localStorage.setItem('tab',tab);localStorage.setItem('isl',isl)}catch(e){}};if(['rec','goods','pop','plan','spec','god','trade'].includes(LS('tab')))tab=LS('tab');isl=LS('isl');let base='',at=0;const seen=new Map(),gone=new Map();
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=(v,d=2)=>(+v||0).toLocaleString('de-DE',{maximumFractionDigits:d}),ic=g=>`<img src="/icon/${g}" alt="" onerror="this.style.visibility='hidden'">`;
+const ago=t=>{const s=Math.max(0,S.now+(Date.now()-at)/1000-t);return s<90?`vor ${Math.round(s)} s`:s<5400?`vor ${Math.round(s/60)} min`:s<172800?`vor ${Math.round(s/3600)} h`:`vom ${new Date(t*1000).toLocaleDateString('de-DE')}`};
+const isles=()=>S.islands.filter(i=>!isl||i.id===isl),nm=g=>M.products[g]?.name||M.services[g]||g;
+const bdg=(x='Spielstand')=>`<span class="bdg" title="Nicht live: stammt aus dem letzten Spielstand${S.save?' ('+ago(S.save.time)+')':''}">${x}</span>`;
+function legend(){
+ const a=S.save?`letzten Spielstand (${ago(S.save.time)})`:'letzten Spielstand',il=isles();
+ if(!S.save||S.mismatch)return'';
+ if(tab==='rec'||tab==='set')return'';
+ if(tab==='trade')return`${bdg()} Violette Hinweise beruhen auf Lagerständen aus dem ${a}. Neue Vorschläge nutzen daraus auch Einwohner und Arbeitskraft. Alles andere ist live.`;
+ if(!il.some(i=>i.live))return`${bdg()} Keine Live-Daten: Alle Werte stammen aus dem ${a}.`;
+ if(tab==='pop')return`${bdg()} Nicht live: Diese Seite stammt aus dem ${a}. Nur „benötigt“ folgt den Live-Betrieben.`;
+ if(tab==='god')return`${bdg()} Nicht live: Gottheit und Verehrung stammen aus dem ${a}.`;
+ if(tab==='spec')return`${bdg()} Nicht live: Besitz und Angebote stammen aus dem ${a}.`;
+ if(tab==='plan')return`${bdg()} Nicht live: Die Startwerte bei den Häusern stammen aus dem ${a}. „Vorhanden“ ist live.`;
+ return`<span class="old">Violett</span> = nicht live, aus dem Spielstand.`+(il.some(i=>!i.live)?` Noch ohne Live-Daten: ${il.filter(i=>!i.live).map(i=>esc(i.name)).join(', ')}.`:'');
+}
+// Parts of the recommendations based on storage, residents or workforce from the savegame
+const markOld=h=>h.replace(/Lager leer\.|Lager reicht noch etwa [\d.,]+ min\.|Das Lager ist voll\.|Volle Versorgung bringt [^.]+\.|Dafür fehlen noch [^.]+\.|weil es an [^.]+ fehlt/g,'<span class="old" title="Nicht live: aus dem letzten Spielstand">$&</span>');
+const recOld=x=>!!S.save&&(!['shortage','surplus','route','import'].includes(x.kind)||S.islands.some(i=>i.id===x.island_id&&!i.live));
+const mark=()=>document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));mark();
+const STEPS='<ol class="steps"><li>Ubisoft Connect öffnen und bei Anno 117 „Eigenschaften“ wählen.</li><li>Als Startargument <code>/pipe</code> eintragen. <button data-copy="/pipe">Kopieren</button></li><li>Anno 117 beenden und neu starten.</li></ol>';
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert';setTimeout(()=>b.textContent='Kopieren',3000)}catch(x){b.textContent='Bitte von Hand eintragen'}});
+function head(){
+ const p=S.pipe,live=p.connected&&p.last;
+ $('#d1').className='dot '+(live?'on':p.connected?'warn':'');
+ $('#t1').textContent=live?(S.now+(Date.now()-at)/1000-p.last<90?'Live':`Live, ${ago(p.last)}`):p.connected?'Verbunden, warte auf Daten (Spielstand laden, Pause beenden)':'Keine Live-Verbindung';
+ $('#d2').className='dot '+(S.save?(S.now-S.save.time<900?'on':'warn'):'');
+ $('#t2').textContent=S.save?`Spielstand ${ago(S.save.time)}`:(S.save_error||'Lese Spielstand …');
+ const hv=[];
+ if(S.save&&!S.mismatch){hv.push(['Einwohner',n(S.islands.reduce((a,i)=>a+Object.values(i.pop).reduce((b,q)=>b+q.residents,0),0),0)]);if(S.save.money!=null)hv.push(['Geld',n(S.save.money,0)]);if(S.save.money_per_min!=null)hv.push(['Bilanz',(S.save.money_per_min>0?'+':'')+n(S.save.money_per_min,0)])}
+ $('#hv').innerHTML=hv.map(x=>`<span title="Nicht live: aus dem letzten Spielstand, ganzes Reich">${x[0]}<b>${x[1]}</b></span>`).join('');
+ $('#t2').parentNode.title=S.save?`„${S.save.profile}“, ${S.save.file}${S.save.humans.length>1?`, Mitspieler ${S.save.humans.find(x=>x.id===S.save.player)?.name||'?'}`:''}. Violette Werte sowie Einwohner, Geld und Bilanz oben stammen aus diesem Spielstand.`:'';
+ let h='';
+ if(!p.connected&&p.error==='busy')h+='<div class="note"><b>Verbindung wird aufgebaut.</b> Das Spiel gibt sie nach einem Neustart des Tools erst nach etwa einer Minute wieder frei. Bleibt das so, läuft vielleicht noch ein zweites Tool-Fenster.</div>';
+ else if(!p.connected&&p.error)h+=`<div class="note"><b>Keine Live-Verbindung.</b> ${esc(p.error)}</div>`;
+ else if(!p.connected&&p.game==='no_pipe')h+=`<div class="note warn" role="alert"><b>Anno 117 läuft ohne den Startparameter <code>/pipe</code>.</b> Darum gibt es keine Live-Daten, alle Werte stammen aus dem letzten Spielstand.${STEPS}</div>`;
+ else if(!p.connected&&p.game==='starting')h+='<div class="note"><b>Anno 117 startet gerade.</b> Die Live-Verbindung folgt gleich von selbst.</div>';
+ else if(!p.connected&&p.game)h+=`<div class="note"><b>Anno 117 läuft nicht.</b> Bis zum Start kommen alle Werte aus dem letzten Spielstand. Für Live-Daten braucht das Spiel den Startparameter <code>/pipe</code>.<details><summary>So trägst du ihn ein</summary>${STEPS}</details></div>`;
+ if(S.mismatch)h+=`<div class="note"><b>Das Tool wechselt gerade die Partie.</b> Lager, Einwohner und Geld folgen, sobald der passende Spielstand gelesen ist.</div>`;
+ if(live&&!S.save&&S.save_error)h+=`<div class="note"><b>${esc(S.save_error)}.</b> Bei einer neu begonnenen Partie ist das normal: Lager, Einwohner und Geld erscheinen, sobald das Spiel gespeichert hat. Produktion und Bedarf sind schon live.</div>`;
+ if(live&&S.save&&!S.mismatch&&S.now-S.save.time>900)h+=`<div class="note"><b>Lager, Einwohner und Geld sind älter:</b> Dieser Spielstand ist ${ago(S.save.time)}. Speichere einmal im Spiel, dann ist alles aktuell.</div>`;
+ if(p.connected&&p.version&&p.version!==3)h+=`<div class="note"><b>Hinweis:</b> Das Spiel nutzt Protokollversion ${esc(p.version)}, gebaut ist das Tool für Version 3.</div>`;
+ if(!S.save&&S.save_error&&!live&&tab!=='set')h+=`<div class="note"><b>${esc(S.save_error)}.</b> Liegen sie woanders? <button onclick="document.querySelector('[data-t=set]').click()">Ordner wählen</button></div>`;
+ if(S.save?.how==='guess'&&S.save.humans.length>1&&!S.mismatch)h+=`<div class="note warn" role="alert"><b>Welcher Mitspieler bist du?</b> Ohne Live-Verbindung lässt sich das bei diesem Spielstand nicht erkennen. ${players()}</div>`;
+ if(S.save&&S.save_error)h+=`<div class="note">${esc(S.save_error)}</div>`;
+ if($('#hint').dataset.h!==h){$('#hint').innerHTML=h;$('#hint').dataset.h=h}
+ if(S.islands.length&&!S.islands.some(i=>i.id===isl))isl='';
+ isleBar();
+ const lg=legend();if($('#leg').dataset.h!==lg){$('#leg').innerHTML=lg;$('#leg').dataset.h=lg}
+ const ur=S.recommendations.filter(x=>x.sev===3).length;document.title=(ur?`(${ur}) `:'')+'Anno 117';
+ mark();
+}
+const A='https://www.annoinfo.de/Anno_117/produktionsketten.html',W='https://anno-mods.github.io/anno-117-calculator/',ext=(u,t,h='')=>`<a href="${u}" target="_blank" rel="noopener noreferrer" title="${h}">${t} ↗</a>`;
+// Chain page of the good: own province first, otherwise the one that has it
+const chains=(g,reg)=>{const k=Object.keys(M.regions).filter(r=>M.chains[r+':'+g]);return(k.includes(reg)?[reg]:k).map(r=>({...M.chains[r+':'+g],r}))};
+function refs(x){
+ if(x.kind==='route')return'';const reg=S.islands.find(i=>i.id===x.island_id)?.region,l=(x.parts||[x.good]).filter(Boolean).flatMap(g=>chains(g,reg).map(c=>({...c,g})));
+ if(!l.length)return'';
+ const one=l.length===1&&l[0].r===reg?l[0]:null,f=one&&[one.from?`ab ${n(one.from[1],0)} ${esc(M.levels[one.from[0]].name)}`:'',one.place?`braucht ${esc(one.place)}`:''].filter(Boolean).join(', ');
+ return `<p class="ref">${f?`Laut annoinfo.de: ${f}. `:''}Nachschlagen: ${l.map(c=>ext(A+'#'+c.id,esc(nm(c.g))+(c.r!==reg?` (${esc(M.regions[c.r])})`:''),'Produktionskette bei annoinfo.de')).join(' · ')} · ${ext(W,'Warenrechner','Anno 117 Calculator von anno-mods')}</p>`;
+}
+const RAR={Common:'Gewöhnlich',Rare:'Selten',Epic:'Episch',Legendary:'Legendär',Mythic:'Mythisch',Unique:'Einzigartig'};
+function helpers(x){
+ const l=x.helpers||[];if(!l.length)return'';
+ return '<p class="ref">Spezialisten (über eine Villa): '+l.map(h=>{const s=M.specialists[h.id];return `<b>${esc(s.name)}</b> (${esc(s.text)}) ${h.where?`<span class="star">${h.where==='trader'?'jetzt bei '+esc(h.place):'du hast ihn: '+esc(h.place)}</span>`:`<span class="mut">${RAR[s.rarity]||''}, noch nicht in Sicht</span>`}`}).join(' · ')+'</p>';
+}
+// Patron god per island: current blessing, next steps and comparison with the other gods
+function god(){
+ if(!S.save)return'<div class="note">Gottheiten erscheinen, sobald ein Spielstand gelesen ist.</div>';
+ const l=isles().filter(i=>i.religion).sort((a,b)=>(b.id===S.main)-(a.id===S.main)||!!b.religion.best-!!a.religion.best),no=isles().filter(i=>!i.religion),gn=g=>esc(M.gods[g].name),
+  cnt=r=>Object.values(r.bld).reduce((a,b)=>a+b,0),
+  use=r=>[...Object.entries(r.useful).map(([g,t])=>`${ic(g)}${esc(nm(g))} +${n(t)} t/min`),r.second&&r.counted?esc(r.second):''].filter(Boolean).join('<br>')||'<span class="mut">gerade nichts Fehlendes</span>';
+ return (no.length?`<p class="mut">Ohne Wohnhäuser, daher ohne Gottheit: ${no.map(i=>esc(i.name)).join(', ')}</p>`:'')+l.map(i=>{
+  const r=i.religion,own=r.list.find(x=>x.god===r.god),shown=r.list.filter(x=>x===own||cnt(x)||x.score>0),k='god'+i.id;
+  return `<h2>${i.id===S.main?'★ ':''}${esc(i.name)} <span class="sub">${esc(i.session_name)}</span></h2>`+
+  `<p>${r.god?`${ic(r.god).replace('<img','<img style="width:26px;height:26px;vertical-align:-7px;margin-right:6px"')}<b>${gn(r.god)}</b> · <span class="old">${n(r.devotion,0)} Verehrung</span>${own&&!cnt(own)?' · fördert hier keinen Betrieb':own?.percent?` · +${n(own.percent,0)} % auf ${cnt(own)} Betrieb${cnt(own)===1?'':'e'}`:''}`:'<b>Noch keine Schutzgottheit</b>'}<br>`+
+  `${r.best?`<span class="star">★ Empfehlung: ${r.god?'zu '+gn(r.best)+' wechseln':gn(r.best)+' wählen'}</span>`:r.god?'<span class="pos">✓ behalten</span>':''}${r.next.length?` <span class="mut">· Nächste Stufe: ${r.next.map(x=>`${esc(x.text)} ab ${n(x.at,0)}`).join(', ')}</span>`:''}</p>`+
+  `<details class="row" data-k="${k}" ${open.has(k)?'open':''}><summary><span class="ph"></span><b>Gottheiten vergleichen</b><span class="do mut">bei ${n(r.at,0)} Verehrung</span></summary><div class="wrap"><table class="l"><thead><tr><th>Gottheit</th><th>Fördert hier</th><th>Davon nützlich</th><th>Zweiter Segen</th><th title="Geschätzter Nutzen in Denaren je Minute; vier Einwohner zählen wie ein Denar">Nutzen</th></tr></thead><tbody>${shown.map(x=>{const s=M.gods[x.god].second;
+   return `<tr><td>${ic(x.god)}${gn(x.god)}${x===own?' <span class="mut">(jetzt)</span>':x.locked?' <span class="mut">(noch gesperrt)</span>':x.god===r.best?' <span class="star">★</span>':''}</td><td class="w">${Object.entries(x.bld).map(([b,c])=>`${c} × ${esc(M.factories[b].name)}`).join(', ')||'–'}</td><td class="w">${use(x)}</td><td class="w"><b>${esc(s.title)}</b><br><span class="mut">${esc(s.text.replace(/\.$/,''))}.${x.second?x.counted?'':' Nicht eingerechnet.':' Noch nicht erreicht.'}</span></td><td>${n(x.score,0)}</td></tr>`}).join('')}</tbody></table></div></details>`}).join('')+
+ '<p class="ref mut">„Nützlich“ zählt nur Waren, die hier oder auf anderen Inseln fehlen. Der Nutzen ist geschätzt. Ein Wechsel setzt die Verehrung der Insel auf 0.</p>';
+}
+function spec(){
+ const all=S.specialists||[],name=id=>S.islands.find(i=>i.id===id)?.name,hit=x=>(x.hits||[]).filter(h=>!isl||h.island===name(isl)),own=all.filter(x=>x.where!=='trader'),sum=x=>hit(x).reduce((a,h)=>a+h.n,0);
+ const want={};for(const r of S.recommendations)if(!isl||r.island_id===isl)for(const h of r.helpers||[])(want[h.id]??=[]).push(r.label+(isl?'':` (${r.island})`));
+ const row=(x,p)=>{const s=M.specialists[x.id];return `<tr><td class="w">${ic(x.id)}${esc(s.name)}</td><td>${RAR[s.rarity]||''}</td><td class="w">${esc(s.for.join(', '))}</td><td class="w">${esc(s.text)}</td><td class="w old">${esc(x.place||'')}${p&&s.price?`<br><span class="mut">Grundpreis ${n(s.price,0)}</span>`:''}</td><td class="w old">${want[x.id]?`<span class="star">★ hilft bei ${esc([...new Set(want[x.id])].join(', '))}</span><br>`:''}${hit(x).map(h=>`${esc(h.island)}: ${h.n}`).join('<br>')||'–'}</td></tr>`};
+ const tab=(l,p,where)=>`<div class="wrap"><table class="l"><thead><tr><th>Spezialist</th><th>Seltenheit</th><th>Wirkt auf</th><th>Effekt</th><th class="sv">${where}</th><th class="sv">Deine Gebäude</th></tr></thead><tbody>${l.map(x=>row(x,p)).join('')}</tbody></table></div>`;
+ const eco=x=>{const s=M.specialists[x.id];return s.prod>0||s.wf<0?1:0},villas=S.islands.filter(i=>i.villa),off=all.filter(x=>x.where==='trader'&&(sum(x)||want[x.id])).sort((a,b)=>!!want[b.id]-!!want[a.id]||eco(b)-eco(a)||sum(b)-sum(a)),rest=Object.keys(want).filter(g=>!all.some(x=>x.id==g)).map(g=>({id:g,place:'noch nicht in Sicht'}));
+ if(!S.save)return'<div class="note">Spezialisten erscheinen, sobald ein Spielstand gelesen ist.</div>';
+ return `<p class="mut">${villas.length?'Villen: '+villas.map(i=>`${esc(i.name)} (${i.villa.items.length} von ${i.villa.slots} Plätzen belegt)`).join(', '):'Du hast noch keine Villa. Spezialisten wirken erst, wenn sie in einer Villa eingesetzt sind, und nur auf Gebäude in deren Umkreis.'}</p>`+
+ `<h2>Deine Spezialisten (${own.length})</h2>`+(own.length?tab(own,false,'Wo'):'<p class="mut">Noch keine.</p>')+
+ `<h2>Jetzt bei Händlern <span class="sub">nur, was zu deinen Gebäuden passt</span></h2>`+(off.length?tab(off,true,'Händler'):'<p class="mut">Gerade nichts Passendes.</p>')+
+ (rest.length?`<h2>Würden gegen deine Engpässe helfen <span class="sub">Ausschau halten</span></h2>`+tab(rest,true,'Händler'):'')+
+ `<p class="ref mut">Alle Spezialisten durchrechnen: ${ext(W,'Warenrechner von anno-mods')}</p>`;
+}
+const trades=()=>(S.trade||[]).filter(c=>!isl||c.legs.some(g=>g.from===isl||g.to===isl)),iname=id=>esc(S.islands.find(i=>i.id===id)?.name||'?');
+const ships=c=>c.new?'<span class="new">neue Route</span>':!c.ships?'kein Schiff':c.ships===1?'1 Schiff':c.ships+' Schiffe';
+const offer=x=>{
+ if(x.kind==='stock')return`Baustoff, dort nicht hergestellt: ${n(x.stock,0)} t auf Lager, an der Quelle ${n(x.avail,0)} t und volles Lager`;
+ const part=Math.min(1,x.avail/x.gap),win=[x.pop>=1?`+${n(x.pop,0)} Einwohner`:'',x.money>=1?`+${n(x.money,0)} Denare/min`:''].filter(Boolean).join(', ');
+ return`${n(x.gap)} t/min gebraucht, ${n(x.avail)} übrig${part<.995?` (deckt ${n(part*100,0)} %)`:''} · 50 t reichen ${n(50/Math.min(x.gap,x.avail),0)} min${win?` · bringt etwa ${win}`:''}${x.swings?' · schwankt mit Nilschwemme und Erntezeit':''}`};
+// Improvements of an existing route; cargo suggestions are already listed with their leg in the details
+const better=c=>{if(c.new||!c.ships)return'';const l=(c.tips||[]).filter(x=>!x.add);
+ return l.length?`<h4 class="opt">Verbesserungen:</h4><ul>${l.map(x=>`<li>${x.good?ic(x.good):'<span class="star">★</span>'}<span>${esc(x.text)}</span></li>`).join('')}</ul>`:c.sev||c.legs.some(g=>g.add.length)?'':'<small>✓ Läuft gut, gerade nichts zu verbessern.</small>'};
+// Suggested name from the goods, most important first. The game allows 24 characters on a controller; whatever does not fit is appended as a count
+const NAMELEN=24,label=(l,m=1)=>{l=[...new Set(l)].map(nm);const end=m>1?` ${m}`:'';
+ for(let k=l.length;k>1;k--){const s=l.slice(0,k).join(', ')+(k<l.length?` +${l.length-k}`:'')+end;if(s.length<=NAMELEN)return s}
+ return l[0]+(l.length>1?` +${l.length-1}`:'')+end};
+// Same goods on several routes: with the next number
+const freeName=(l,used)=>{if(!l.length)return'';let m=1;while(used.has(label(l,m)))m++;const s=label(l,m);used.add(s);return s};
+function routeNames(){
+ const out={},used=new Set();
+ for(const r of[...S.routes].sort((a,b)=>a.id-b.id))out[r.id]=freeName(r.stations.flatMap(s=>s.goods.filter(g=>g.load).map(g=>g.guid)),used);
+ return out}
+function newNames(old){
+ const out=new Map(),used=new Set([...Object.values(old),...S.routes.map(r=>r.name.trim())]);
+ for(const c of(S.trade||[]).filter(c=>c.new))out.set(c,freeName(c.legs.flatMap(g=>g.add).sort((a,b)=>(a.kind==='stock')-(b.kind==='stock')).map(x=>x.good),used));
+ return out}
+const named=c=>{const old=routeNames(),s=c.new?newNames(old).get(c):old[c.route];
+ return s&&s!==c.name.trim()?`<div class="cpn"><span class="mut">${c.new?'Name':'Besserer Name'}:</span> <b>${esc(s)}</b><button data-copy="${esc(s)}" title="Im Spiel im Namensfeld der Route einfügen">Kopieren</button></div>`:''};
+const cargo=c=>named(c)+c.notes.map(x=>`<small class="s${x.sev}">${esc(x.text)}</small>`).join('')+better(c)+
+  c.legs.map(g=>`<h4>${iname(g.from)} → ${iname(g.to)}${g.goods.length?'':c.new?'':g.extra?' · <span class="s2">hier zusätzlich mitladen:</span>':g.add.length?' · <span class="s2">fährt leer, hier mitladen:</span>':' · fährt leer'}</h4><ul>`+
+   g.goods.map(x=>`<li>${ic(x.good)}<span>${esc(nm(x.good))} <span class="mut">${x.slots>1?`${x.slots} Plätze, `:''}${x.amount} t</span><small class="${x.old?'old':x.sev>1?'s'+x.sev:''}">${x.sev?'':'✓ '}${esc(x.text)}</small></span></li>`).join('')+
+   (g.goods.length&&g.add.length?'</ul><h4>zusätzlich laden:</h4><ul>':'')+
+   g.add.map(x=>`<li>${ic(x.good)}<span>${esc(nm(x.good))}<small>${offer(x)}</small></span></li>`).join('')+'</ul>').join('');
+const cards=l=>l.map(c=>`<div class="rt r${c.sev}${c.new?' nw':''}"><h3><span>${esc(c.name)}</span><span class="sub">${ships(c)}</span></h3>${cargo(c)}</div>`).join('');
+// Overview: existing routes by urgency, plus the most worthwhile new ones
+function routes(){
+ const l=trades(),show=[...l.filter(c=>!c.new&&(c.sev>1||c.tips?.length)).slice(0,3),...l.filter(c=>c.new&&c.kind!=='stock').slice(0,3)],goods=a=>a.map(x=>ic(x.good)+esc(nm(x.good))).join('');
+ if(!show.length)return`<h2>Handelsrouten</h2><p class="mut">${S.pipe.last?'Gerade gibt es nichts zu verbessern.':'Bestehende Routen erscheinen mit Live-Daten.'}</p>`;
+ const what=c=>{
+  if(c.new)return'einrichten für '+goods([...new Map(c.legs.flatMap(g=>g.add).map(x=>[x.good,x])).values()]);
+  // problems first, then improvements; full destination storages are already part of these
+  const p=[...c.notes.map(x=>[x.sev,esc(x.text)]),...(c.tips||[]).map(x=>[2.5,(x.good?ic(x.good):'')+esc(x.text)]),...c.legs.flatMap(g=>g.goods.filter(x=>!x.full).map(x=>[x.sev,ic(x.good)+esc(nm(x.good)+': '+x.text)]))].filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]);
+  if(!p.length)return'Details per Klick';
+  return p[0][1]+(p.length>1?` <span class="mut">+ ${p.length-1} weitere${p.length===2?'r':''} Punkt${p.length===2?'':'e'}</span>`:'')};
+ return'<h2>Handelsrouten</h2>'+show.map(c=>{const k='rt'+c.new+c.name;return `<details class="row r${c.sev}" data-k="${esc(k)}" ${open.has(k)?'open':''}><summary title="Klicken für Details">${(g=>g?ic(g.good):'<span class="ph"></span>')(c.legs.flatMap(l=>[...l.goods,...l.add])[0])}<b>${esc(c.name)}</b><span class="do">${what(c)}</span><span class="tags">${ships(c)}</span></summary><div class="rt">${cargo(c)}</div></details>`}).join('')+
+  (trades().length>show.length?'<div class="seg end"><button data-go="trade">Alle Routen und Vorschläge</button></div>':'');
+}
+const rkey=x=>x.kind+x.island_id+(x.good||x.title.replace(/\d+/g,''));
+// Remembers which urgent and important items were added or disappeared since opening
+function track(){
+ if(S.mismatch||!S.save||S.pipe.connected&&!S.pipe.last)return;
+ const b=S.save.profile+!!S.pipe.last+S.islands.filter(i=>i.live).length,first=b!==base,now=Date.now(),l=S.recommendations.filter(x=>x.sev>1),cur=new Set(l.map(rkey)),all=new Set(S.recommendations.map(rkey));
+ if(first){base=b;seen.clear();gone.clear()}
+ for(const x of l){const k=rkey(x);if(!seen.has(k))seen.set(k,first?0:now);gone.delete(k)}
+ for(const x of track.last||[]){const k=rkey(x);if(!first&&!all.has(k)&&!S.recommendations.some(y=>y.island_id===x.island_id&&(y.parts||[y.good]).some(g=>(x.parts||[x.good]).includes(g))))gone.set(k,{id:x.island_id,at:now,t:x.label+(x.kind==='route'?'':` (${x.island||'Reich'})`)})}
+ for(const[k,x]of gone)if(now-x.at>3e5)gone.delete(k);
+ track.last=l;
+}
+const mins=s=>s==null?'':s>=5400?`${n(s/3600,1)} h`:`${Math.max(1,Math.round(s/60))} min`;
+let fxOpen='';
+function fx(){
+ // Same events of several islands in one line; the details list what applies to each island
+ const by={},add=(k,x,at)=>{const e=by[k]??={x,left:x.left,on:{}};if(x.left!=null&&(e.left==null||x.left<e.left))e.left=x.left;(e.on[at]??=new Set).add(x.text)};
+ for(const i of isles()){for(const x of i.fx||[])add(x.name+!!x.soon,x,i.name);
+  if(S.save&&S.now-S.save.time<900){const inc={};
+   for(const a of i.incidents||[]){const e=inc[a.name]??={id:a.id,houses:0,bld:{}};e.houses+=a.houses;for(const[f,c]of Object.entries(a.bld))e.bld[f]=(e.bld[f]||0)+c}
+   for(const[name,a]of Object.entries(inc))add('v'+name,{id:a.id,name,bad:true,inc:true,text:[a.houses?`${a.houses} ${a.houses===1?'Haus':'Häuser'}`:'',...Object.entries(a.bld).map(([f,c])=>`${c} × ${M.factories[f].name}`)].filter(Boolean).join(', ')+' betroffen. Betroffene Betriebe laufen langsamer oder stehen still.'},i.name)}}
+ // longest time left on the left, shortest on the right; without a known duration (incidents) far left
+ const l=Object.entries(by).map(([k,e])=>({k,...e,at:Object.keys(e.on),c:e.x.inc?'f3':e.x.bad?'f2':'f0'})).sort((a,b)=>(b.left??1e9)-(a.left??1e9)||b.c.localeCompare(a.c));
+ if(!l.length)return'';
+ const short=s=>(/\(([^)]+)\)$/.exec(s)?.[1]??s.split(', ')[0]),all=isles().length,
+  when=({x,left})=>left==null?'':(x.soon?'in ':'')+mins(left),
+  tag=e=>`<button class="fx ${e.c}" data-fx="${esc(e.k)}" aria-expanded="${fxOpen===e.k}" title="${esc(e.x.name)}: Klicken für Details">${ic(e.x.id)}<b>${esc(short(e.x.name))}</b>${when(e)?`<span>${when(e)}</span>`:''}${all>1?`<small>${e.at.length===1?esc(e.at[0]):e.at.length+' Inseln'}</small>`:''}</button>`,
+  info=e=>{const texts=e.at.map(a=>[...e.on[a]].join(' ').trim()),same=texts.every(t=>t===texts[0]);
+   return `<div class="fxi ${e.c}"><p><b>${esc(e.x.name)}</b>${e.left==null?'':` <span class="mut">${e.x.soon?'beginnt in etwa':'noch etwa'} ${mins(e.left)}</span>`}</p>${e.x.about?`<p>${esc(e.x.about)}</p>`:''}${same?`<p>${all>1?`<span class="mut">${esc(e.at.join(', '))}:</span> `:''}${esc(texts[0])}</p>`:e.at.map((a,n)=>texts[n]?`<p><span class="mut">${esc(a)}:</span> ${esc(texts[n])}</p>`:'').join('')}</div>`},
+  cur=l.find(e=>e.k===fxOpen);
+ return `<div class="fxs" role="group" aria-label="Ereignisse">${l.map(tag).join('')}</div>${cur?info(cur):''}`;
+}
+const braked=(g,i)=>Object.keys(i.goods[g]?.bld||{}).map(b=>i.slow?.[b]).find(Boolean);
+// Short version for the line: only the main factory, the whole chain is in the details
+const brief=s=>s.replace(/(\d+ × [^+,]+?) \+ \d+ × .*$/,'$1 samt Zulieferern bauen');
+// Island selection for all tabs; the dot shows whether there is something to do
+function isleBar(){
+ const all=S.recommendations.filter(x=>!x.side),cnt=(i,s)=>all.filter(x=>x.island_id===i.id&&x.sev===s).length;
+ const used=S.islands.filter(i=>i.id===isl||Object.keys(i.goods).length||Object.keys(i.pop).length).sort((a,b)=>(b.id===S.main)-(a.id===S.main)||cnt(b,3)-cnt(a,3)||cnt(b,2)-cnt(a,2));
+ const chip=(id,name,tip,dot)=>`<button data-isl="${id}" aria-pressed="${id===isl}" title="${esc(tip)}">${dot?`<i class="dot ${dot}"></i>`:''}${esc(name)}</button>`;
+ const h=tab!=='set'&&(used.length>1||isl)?chip('','Alle Inseln','Alle Inseln zusammen')+used.map(i=>{const a=cnt(i,3),b=cnt(i,2);return chip(i.id,(i.id===S.main?'★ ':'')+i.name,`${i.id===S.main?'Größte Stadt, hat Vorrang. ':''}${i.session_name}: ${a} dringend, ${b} wichtig`,a?'red':b?'warn':'on')}).join(''):'',e=$('#isles');
+ if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}
+}
+$('#isles').onclick=e=>{const a=e.target.closest('[data-isl]');if(a&&a.dataset.isl!==isl){isl=a.dataset.isl;keep();draw(true)}};
+function rec(){
+ const all=S.recommendations.filter(x=>!x.side),r=all.filter(x=>!isl||!x.island_id||x.island_id===isl);
+ let h='';
+ const row=x=>{const key=rkey(x),o=recOld(x),d=brief(x.do)+(x.kind==='need'&&x.value?` (${x.value})`:'');return `<details class="row r${x.sev}" data-k="${esc(key)}" ${open.has(key)?'open':''}><summary title="Klicken für Details">${x.good?ic(x.good):'<span class="ph"></span>'}<b>${esc(x.label)}</b><span class="do">${x.step?`<span class="mut">${esc(x.step)}:</span> `:''}${esc(d)}${(x.parts||[]).map(g=>ic(g)+esc(nm(g))).join('')}${(x.helpers||[]).some(y=>y.where)?' <span class="star" title="Passender Spezialist gerade verfügbar, Details per Klick">★</span>':''}</span><span class="tags">${x.net!=null&&Math.abs(x.net)>=1?`<span class="${x.net>0?'pos':'neg'}" title="Geschätzte Änderung der Bilanz: Einnahmen minus Unterhalt, in Denaren je Minute">${x.net>0?'+':'−'}${n(Math.abs(x.net),0)} Denare</span> `:''}${seen.get(key)>Date.now()-3e5?'<span class="new">neu</span>':''}${isl?'':esc(x.island||'Reich')}</span></summary><p>${x.value?`<b class="${o?'old':'s'+x.sev}">${esc(x.value)}${x.kind==='shortage'||x.kind==='surplus'?' t/min':''}</b> · `:''}${o?esc(x.text)+' '+bdg():markOld(esc(x.text))}</p>${helpers(x)}${refs(x)}</details>`};
+ const above=h+fx();h='';
+ // Two suggestions suffice without problems; everything else is behind the buttons
+ const st=S.steps?.[isl]||[],calm=st.length>0,picked=new Set(st.map(rkey)),todo=r.filter(x=>x.sev>1&&!picked.has(rkey(x))),tips=r.filter(x=>x.sev===1&&!picked.has(rkey(x))),first=x=>x.sev===3||x.kind==='money',city=isl||calm?[]:todo.filter(x=>!first(x)&&x.island_id===S.main),next=todo.filter(x=>!city.includes(x)),top=calm?0:Math.max(isl||!city.length?5:3,next.filter(first).length),rest=Math.max(0,next.length-top)+Math.max(0,city.length-5);
+ if(calm)h+=`<h2>Alles läuft: ${st.length>1?'die nächsten zwei Schritte':'der nächste Schritt'}</h2>`+st.map(row).join('')+(more.todo&&todo.length?'<h2>Weitere Möglichkeiten</h2>'+todo.map(row).join(''):'');
+ else if(todo.length)h+='<h2>Als Nächstes</h2>'+(more.todo?next:next.slice(0,top)).map(row).join('')+(city.length?`<h2>★ Größte Stadt: ${esc(city[0].island)}</h2>`+(more.todo?city:city.slice(0,5)).map(row).join(''):'');
+ else h+=`<div class="note">${S.islands.length?'Gerade ist nichts Wichtiges zu tun.':'Noch keine Daten.'}</div>`;
+ if(more.tips)h+='<h2>Wenn Zeit ist</h2>'+tips.map(row).join('');
+ const dn=[...gone.values()].filter(x=>!isl||x.id===isl);if(dn.length)h+=`<p class="done">✓ Gerade erledigt: ${dn.map(x=>esc(x.t)).join(', ')}</p>`;
+ return above+'<div class="cols"><section>'+h+'<div class="seg end">'+(rest>0?`<button data-more="todo">${more.todo?'Weniger zeigen':`${rest} weitere zeigen`}</button>`:'')+(tips.length?`<button data-more="tips">${more.tips?'Tipps ausblenden':`${tips.length} Tipps, wenn Zeit ist`}</button>`:'')+'</div></section><section class="side">'+routes()+'</section></div>';
+}
+$('#view').addEventListener('click',e=>{const s=e.target.closest('[data-set]');if(s){choose(s.dataset.set,s.dataset.auto,s.dataset.path);return}if(e.target.closest('[data-find]')){find();return}const b=e.target.closest('[data-more]'),c=e.target.closest('[data-gf]'),d=e.target.closest('[data-go]');
+ if(b){more[b.dataset.more]=!more[b.dataset.more];draw(true)}else if(c){gf=c.dataset.gf;draw()}else if(d)$(`nav [data-t=${d.dataset.go}]`).click()});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const k=b.dataset.fx;fxOpen=fxOpen===k?'':k;draw(true);[...document.querySelectorAll('[data-fx]')].find(x=>x.dataset.fx===k)?.focus()});
+$('#view').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
+function goods(){
+ const t={};
+ for(const i of isles())for(const[g,e]of Object.entries(i.goods)){const x=t[g]??={gen:0,pcon:0,n:0,p:0,stock:null,trend:0,old:false,cov:true};if(!i.live&&(e.gen||e.pcon||e.n))x.old=true;x.gen+=e.gen;x.pcon+=e.pcon;x.n+=e.n;x.p+=e.prod*e.n;if(e.gen-e.pcon<-.05&&!(i.stock[g]>=15&&(i.trend[g]||0)>-.5)&&!(i.calm||[]).includes(+g))x.cov=false;x.br=x.br||braked(g,i);if(i.stock[g]!=null){x.stock=(x.stock||0)+i.stock[g];x.trend+=i.trend[g]||0}}
+ const dl=e=>e.gen-e.pcon,F={neg:e=>dl(e)<-.05||!e.cov,pos:e=>dl(e)>.05,all:()=>true},A=Object.values(t),q0=filter.toLowerCase();
+ const l=Object.entries(t).filter(([g,e])=>q0?nm(g).toLowerCase().includes(q0):F[gf](e)).sort((a,b)=>a[1].cov-b[1].cov||(a[1].gen-a[1].pcon)-(b[1].gen-b[1].pcon));
+ const none=!isles().some(i=>i.live),H=none?' class="sv"':'';
+ return '<div class="seg">'+[['neg','Es fehlt'],['pos','Überschuss'],['all','Alle']].map(x=>`<button data-gf="${x[0]}" aria-pressed="${!q0&&gf===x[0]}">${x[1]} (${A.filter(F[x[0]]).length})</button>`).join('')+'</div>'+`<div class="wrap"><table><thead><tr><th>Ware (t/min)</th><th${H}>Produktion</th><th${H} title="Verbrauch, wenn alle Häuser und Betriebe voll versorgt sind">Bedarf</th><th${H}>Saldo</th><th${H}>Betriebe</th><th${H}>Produktivität</th><th class="sv">Lager ${bdg()}</th><th class="sv"><span title="Änderung des Lagers je Minute">Verlauf</span></th><th class="sv"><span title="Bis das Lager beim jetzigen Verlauf leer ist">Reicht noch</span></th></tr></thead><tbody>`+l.map(([g,e])=>{const d=e.gen-e.pcon,c=d<-.05?(e.cov?'mut':'neg'):d>.05?'pos':'mut',q=e.n?e.p/e.n:0,o=e.old?' sv':'',O=e.old?' class="sv old"':'';return `<tr><td>${ic(g)}${esc(nm(g))}${e.br?` <span class="bdg" title="${esc(e.br.name)}: nur ${n(e.br.f*100,0)} % Leistung${e.br.left?', noch etwa '+mins(e.br.left):''}">${n(e.br.f*100,0)} % durch Effekt</span>`:''}</td><td${O}>${n(e.gen)}</td><td${O}>${n(e.pcon)}</td><td class="${c}${o}">${d>0?'+':''}${n(d)}</td><td${O}>${e.n||'–'}</td><td${O}>${e.n?n(q,0)+' %':'–'}</td><td class="sv old">${e.stock==null?'–':n(e.stock,0)}</td><td class="sv ${e.trend<-.3?'neg':e.trend>.3?'pos':'mut'}">${e.stock==null?'–':(e.trend>0?'+':'')+n(e.trend,1)}</td><td class="sv ${e.stock&&e.trend<-.1&&e.stock/-e.trend<30?'neg':'old'}">${e.stock==null?'–':e.stock<1?(dl(e)<-.05?'leer':'–'):e.trend<-.1?n(e.stock/-e.trend,0)+' min':d<-.05&&e.cov?'gedeckt':'–'}</td></tr>`}).join('')+'</tbody></table></div>';
+}
+// Fertilities: what each own island offers and uses, plus free islands: discovered ones by name, undiscovered ones only roughly
+function land(){
+ const L=S.land;if(!L)return'<div class="note">Fruchtbarkeiten erscheinen, sobald ein passender Spielstand gelesen ist.</div>';
+ const F=x=>esc(M.fertilities[x]||x),fi=x=>ic(x)+F(x),c=cur(),regs=Object.keys(M.regions).filter(r=>c?c.region===r:true),goods=l=>l.map(g=>ic(g)+esc(nm(g))).join(', ');
+ let h=isles().filter(i=>i.soil?.length).map(i=>`<h2>${i.id===S.main?'★ ':''}${esc(i.name)} <span class="mut">(${esc(i.session_name)})</span> ${bdg()}</h2><div class="wrap"><table class="l"><thead><tr><th>Fruchtbarkeit</th><th>Genutzt von</th></tr></thead><tbody>`+[...i.soil].sort((a,b)=>b.share-a.share||b.bld.length-a.bld.length).map(x=>`<tr><td>${fi(x.id)}${x.share<1?` <span class="bdg" title="Ersetzt durch „${esc(x.by)}“">${n(x.share*100,0)} % durch „${esc(x.by)}“</span>`:''}</td><td>${x.bld.length?esc(x.bld.map(b=>M.factories[b].name).join(', ')):'<span class="mut">noch ungenutzt</span>'}</td></tr>`).join('')+'</tbody></table></div>').join('');
+ const miss=L.missing.filter(x=>regs.includes(x.region));
+ if(miss.length)h+=`<h2>Dafür fehlt dir eine Insel <span class="sub">Wichtigstes zuerst</span></h2><div class="wrap"><table class="l"><thead><tr><th>Ware</th><th>Fehlende Fruchtbarkeit</th><th>Provinz</th></tr></thead><tbody>${miss.map(x=>`<tr><td>${ic(x.good)}${esc(nm(x.good))}</td><td>${x.fert.map(fi).join(', ')}</td><td>${esc(M.regions[x.region])}</td></tr>`).join('')}</tbody></table></div>`;
+ const free=L.free.filter(x=>regs.includes(x.region));
+ if(free.length)h+=`<h2>Freie Inseln <span class="sub">Nützlichste zuerst. Bei unentdeckten steht nur die Richtung auf der Minimap mit Norden oben</span></h2><div class="wrap"><table class="l"><thead><tr><th>Insel</th><th>Hilft bei</th><th>Fruchtbarkeiten</th></tr></thead><tbody>${free.map(x=>`<tr><td><b>${esc(x.name||M.regions[x.region]+(x.wind?', '+x.wind:''))}</b> <span class="mut">${x.name?esc(M.regions[x.region]):'unentdeckt'}</span></td><td class="hint">${x.goods.length?x.goods.map(g=>ic(g.good)+esc(nm(g.good))+(g.rest.length?` <span class="mut">(dazu noch ${g.rest.map(F).join(', ')})</span>`:'')).join(', '):'<span class="mut">–</span>'}</td><td class="hint">${x.fert.map(f=>x.new.includes(f)?`<b class="pos">${F(f)}</b>`:F(f)).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+ return h||'<div class="note">Für diese Auswahl gibt es keine Daten.</div>';
+}
+function pop(){
+ const no=isles().filter(i=>!Object.keys(i.pop).length),some=isles().filter(i=>Object.keys(i.pop).length);
+ return (no.length?`<p class="mut">Ohne Wohnhäuser: ${no.map(i=>esc(i.name)).join(', ')}</p>`:'')+some.map(i=>{
+  const lv=Object.entries(i.pop).sort((a,b)=>M.levels[a[0]].order-M.levels[b[0]].order);let h=`<h2>${esc(i.name)} <span class="mut">(${esc(i.session_name)}${i.balance==null?'':`, Bilanz ${i.balance>0?'+':''}${n(i.balance,0)} Denare/min`})</span> ${bdg()}</h2>`;
+  h+='<div class="wrap"><table><thead><tr><th>Stufe</th><th class="sv">Häuser</th><th class="sv">Einwohner</th><th class="sv">je Haus</th><th class="sv">Arbeitskraft</th><th'+(i.live?'':' class="sv"')+'>benötigt</th><th class="sv">Aufstieg bereit</th></tr></thead><tbody>'+lv.map(([l,p])=>{const w=Object.values(i.workforce).find(x=>x.level==l)||{};return `<tr><td>${ic(l)}${esc(M.levels[l].name)}</td><td class="sv old">${p.houses}</td><td class="sv old">${n(p.residents,0)}</td><td class="sv old">${n(p.residents/p.houses,1)}</td><td class="sv old">${n(w.supply,0)}</td><td class="${w.sat<.98?'neg':''}">${n(w.demand,0)}</td><td class="sv old">${i.upgrade[l]?i.upgrade[l].ready:'–'}</td></tr>`}).join('')+'</tbody></table></div>';
+  h+='<h2>Bedürfnisse '+bdg()+'</h2><div class="wrap"><table><thead><tr><th>Bedürfnis</th>'+lv.map(([l])=>`<th class="sv">${esc(M.levels[l].name)}</th>`).join('')+'</tr></thead><tbody>';
+  const min=g=>Math.min(...lv.map(([l])=>i.needs[l]?.[g]).filter(x=>x&&!x.off).map(x=>x.sat),1),all=[...new Set(lv.flatMap(([l])=>Object.keys(i.needs[l]||{})))].sort((a,b)=>min(a)-min(b)),ok=all.filter(g=>min(g)>=.98),bad=all.filter(g=>min(g)<.98);
+  if(ok.length)h=h.replace(/<div class="wrap"><table><thead><tr><th>Bedürfnis<\/th>/,`<p class="mut">Voll versorgt: ${ok.map(g=>ic(g).replace('<img','<img style="width:20px;height:20px;vertical-align:-4px;margin:0 3px 0 6px"')+esc(nm(g))).join('')}</p>$&`);
+  return h+bad.map(g=>`<tr><td>${ic(g)}${esc(nm(g))}</td>`+lv.map(([l])=>{const x=i.needs[l]?.[g];return x?x.off?'<td class="mut">abgeschaltet</td>':`<td class="sv old"><span class="bar"><i style="background:var(--old);width:${x.sat*100}%"></i></span>${n(x.sat*100,0)} %</td>`:'<td class="mut">–</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+ }).join('');
+}
+const cur=()=>S.islands.find(i=>i.id===isl),pkey=()=>isl+(cur()?.region||planIn.region||'Roman');
+function plan(){
+ const i=cur(),reg=i?.region||planIn.region||'Roman',hs=Object.entries(M.residences).filter(([,r])=>r.region===reg);
+ if(planKey!==pkey()){planIn={region:reg,h:{},f:S.save?.factor||1};for(const[g,r]of hs)planIn.h[g]=i?.pop[r.level]?.houses||0;planKey=pkey()}
+ const gl=Object.entries(M.products).filter(([,p])=>p.makeable).sort((a,b)=>a[1].name.localeCompare(b[1].name,'de'));
+ return `<p class="mut">${i?`Startwerte sind deine Häuser auf ${esc(i.name)} ${S.save?bdg():''}. Ändere die Zahlen, um den Ausbau zu planen.`:'Wähle oben eine Insel, um mit deinem Bestand zu starten, oder plane frei.'}</p><div class="form">`+
+ (i?'':`<label>Provinz<select id="pr">${Object.entries(M.regions).map(([r,x])=>`<option value="${r}" ${r===reg?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`)+
+ hs.map(([g,r])=>`<label>${esc(M.levels[r.level].name)} (Häuser)<input type="number" min="0" data-h="${g}" value="${planIn.h[g]}"></label>`).join('')+
+ `<label>Verbrauch<select id="pf">${[[1,'Niedrig ×1'],[1.25,'Mittel ×1,25'],[1.5,'Hoch ×1,5'],[1.75,'Sehr hoch ×1,75']].map(x=>`<option value="${x[0]}" ${x[0]==planIn.f?'selected':''}>${x[1]}</option>`).join('')}</select></label>`+
+ (i?`<label>Bedürfnisse<select id="pa"><option value="0">nur freigeschaltete</option><option value="1" ${planAll?'selected':''}>alle</option></select></label>`:'')+
+ `<label>Zusätzliche Ware<select id="pg"><option value="">wählen …</option>${gl.map(([g,p])=>`<option value="${g}">${esc(p.name)}</option>`).join('')}</select></label></div><div class="form" id="pgl"></div><div id="po"></div>`;
+}
+function bindPlan(){
+ const gl=()=>{$('#pgl').innerHTML=Object.entries(planGoods).map(([g,v])=>`<label>${esc(nm(g))} t/min (0 entfernt)<input type="number" min="0" step="0.5" data-g="${g}" value="${v}"></label>`).join('');document.querySelectorAll('[data-g]').forEach(e=>e.onchange=()=>{if(+e.value>0)planGoods[e.dataset.g]=+e.value;else delete planGoods[e.dataset.g];gl()});calc()};
+ document.querySelectorAll('[data-h]').forEach(e=>e.oninput=()=>{planIn.h[e.dataset.h]=+e.value||0;calc()});
+ $('#pf').onchange=e=>{planIn.f=+e.target.value;calc()};
+ if($('#pa'))$('#pa').onchange=e=>{planAll=e.target.value==='1';calc()};
+ if($('#pr'))$('#pr').onchange=e=>{planIn={region:e.target.value};planKey='';draw(true)};
+ $('#pg').onchange=e=>{if(e.target.value){planGoods[e.target.value]=1;e.target.value='';gl()}};
+ gl();
+}
+let seq=0;
+async function calc(){
+ const my=++seq,q=new URLSearchParams({houses:Object.entries(planIn.h).filter(x=>x[1]).map(x=>x.join(':')).join(','),goods:Object.entries(planGoods).map(x=>x.join(':')).join(','),region:planIn.region,factor:planIn.f,island:isl,all:planAll?1:0});
+ const r=await(await fetch('/api/plan?'+q)).json();if(my!==seq||tab!=='plan'||!$('#po'))return;
+ if(r.error){$('#po').textContent=r.error;return}
+ const i=cur(),lo=w=>Object.values(M.levels).find(l=>l.name===w.name)?.order;
+ $('#po').innerHTML=`<div class="kpis"><div class="kpi"><span>Einwohner bei voller Versorgung</span><b>${n(Object.values(r.residents).reduce((a,b)=>a+b,0),0)}</b></div><div class="kpi"><span>Unterhalt je min</span><b>${n(r.upkeep,0)}</b></div>${r.workforce.sort((a,b)=>lo(a)-lo(b)).map(w=>`<div class="kpi"><span>Arbeitskraft ${esc(w.name)}</span><b class="${w.demand>w.supply?'neg':''}">${n(w.demand,0)} / ${n(w.supply,0)}</b></div>`).join('')}</div>`+
+ (r.rows.length?`<div class="wrap"><table><thead><tr><th>Ware</th><th>Bedarf t/min</th><th>Gebäude</th><th>genau</th><th>nötig</th>${i?'<th>vorhanden</th><th>noch bauen</th>':''}<th>Hinweis</th></tr></thead><tbody>`+r.rows.map(x=>{const d=(x.need||0)-x.have,h=[!x.factory?'nur Handel':!x.local?'aus anderer Provinz einführen':'',x.fertility?'Fruchtbarkeit fehlt: '+M.fertilities[x.fertility]:'',x.from?.length?'möglich auf '+x.from.join(', '):'',x.lent?`nur ${n(x.lent.share*100,0)} % Ertrag, Fruchtbarkeit ersetzt durch „${x.lent.by}“`:'',Math.abs(x.boost-1)>.01&&x.boost?`mit deinen ${n(x.boost*100,0)} % Produktivität`:'',x.flood!=null?`in der Nilschwemme nur ${n(x.flood,0)} %: vorher Vorrat anlegen`:''].filter(Boolean).join(', ');return `<tr><td>${ic(x.good)}${(c=>c?ext(A+'#'+c.id,esc(nm(x.good)),'Produktionskette bei annoinfo.de'):esc(nm(x.good)))(chains(x.good,planIn.region)[0])}</td><td>${n(x.demand)}</td><td>${x.factory?esc(M.factories[x.factory].name):'–'}</td><td class="mut">${x.exact?n(x.exact):'–'}</td><td><b>${x.need??'–'}</b></td>${i?`<td>${x.have}</td><td class="${d>0&&x.local?'neg':'pos'}">${x.local?d>0?'+'+d:'✓':'–'}</td>`:''}<td class="mut hint">${esc(h)}</td></tr>`}).join('')+'</tbody></table></div>':'<p class="mut">Trage Häuser ein oder wähle eine Ware.</p>')+`<p class="ref mut">Zum Vergleich: ${ext(W,'Warenrechner von anno-mods')} · ${ext(A,'Produktionsketten bei annoinfo.de')}</p>`;
+}
+function trade(){
+ const l=trades(),part=(t,sub,f)=>{const x=cards(l.filter(f));return x?`<h2>${t}${sub?` <span class="sub">${sub}</span>`:''}</h2><div class="rts">${x}</div>`:''};
+ const c=part('Neue Routen','Der Überschuss ist da und wird nur einmal verteilt',c=>c.new&&c.kind==='now')+part('Baustoffe verteilen','Bei Bedarf, ohne festen Verbrauch',c=>c.new&&c.kind==='stock');
+ if(!S.routes.length)return c||'<div class="note">Handelsrouten gibt es nur mit Live-Verbindung.</div>';
+ const at=s=>S.islands.find(i=>i.id===`${s.session}:${s.island}:${s.area}`)?.name||'Fremder Hafen';
+ return part('Bestehende Routen','Zustand und mögliche Verbesserungen',c=>!c.new)+c+`<h2>Alle Routen</h2>`+'<div class="wrap"><table class="l"><thead><tr><th>Route</th><th>Schiffe</th><th>Zustand</th><th>Stationen</th></tr></thead><tbody>'+S.routes.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.ships}${r.lost?` <span class="neg">(${r.lost} verloren)</span>`:''}</td><td class="${r.errors?'neg':r.warnings?'s2':'pos'}">${r.errors?'Fehler':r.warnings?'Warnung':'in Ordnung'}</td><td>${r.stations.map(s=>esc(at(s))+': '+(s.goods.map(g=>(g.load?'lädt ':'entlädt ')+g.amount+' '+esc(nm(g.guid))).join(', ')||'–')).join('<br>')}</td></tr>`).join('')+'</tbody></table></div>';
+}
+// Multiplayer game: whose islands are shown. With a live connection the game decides
+const players=()=>{const on=S.save.how!=='guess';return `<label class="who">Mitspieler <select data-me>${on?'':'<option value="" selected disabled>Bitte wählen …</option>'}${S.save.humans.map(x=>`<option value="${x.id}" ${on&&x.id===S.save.player?'selected':''}>${esc(x.name)} (${x.islands===1?'1 Insel':x.islands+' Inseln'})</option>`).join('')}</select></label>`};
+async function pickMe(id){
+ document.querySelectorAll('[data-me]').forEach(x=>x.disabled=true);$('#t2').textContent='Lade Inseln …';
+ try{const r=await(await fetch('/api/player'+(id?'?nr='+id:''),{method:'POST'})).json();if(r.changed){location.reload();return}setMsg=r.error||''}catch(x){setMsg='Das Tool antwortet nicht. Bitte Anno 117 - Consultant neu starten.'}$('#hint').dataset.h='';draw(true)}
+document.addEventListener('change',e=>{if(e.target.matches('select[data-me]')&&e.target.value)pickMe(e.target.value)});
+document.addEventListener('click',e=>{if(e.target.closest('button[data-me]'))pickMe('')});
+const HOW={live:'live vom Spiel erkannt',chosen:'von dir gewählt',account:'am Ubisoft-Konto erkannt',remembered:'von früher gemerkt',only:'einziger Spieler',guess:'nur geraten, bitte wählen'};
+const who=()=>S?.save?.humans?.length>1?`<section class="note set"><h3>Mitspieler</h3><span class="st"><i class="dot ${S.save.how==='guess'?'warn':'on'}"></i>${HOW[S.save.how]||''}</span><code>${esc(S.save.humans.find(x=>x.id===S.save.player)?.name||'–')}</code><small class="mut">Partie „${esc(S.save.profile)}“. ${S.save.how==='live'?'Bei Live-Verbindung zeigt das Tool immer deine eigenen Inseln.':'Stimmen die Inseln nicht, wähle hier deinen Namen.'}</small>${S.save.how==='live'?'':`<div class="seg">${players()}${S.save.how==='chosen'?'<button data-me="">Wieder automatisch</button>':''}</div>`}</section>`:'';
+// Settings: the tool itself opens the selection dialog because a page cannot learn folder paths
+const CHOICE=[['game','Spielordner','Das Tool sucht in Ubisoft Connect, Steam, Epic und den üblichen Ordnern aller Laufwerke.','Ordner wählen'],['docs','Ordner mit den Spielständen','Das Tool sucht in Dokumente und OneDrive nach „Anno 117 - Pax Romana“.','Ordner wählen'],['save','Spielstand','Normalerweise nimmt das Tool immer den neuesten der laufenden Partie.','Spielstand wählen']];
+let setMsg='',setBusy='';
+function settings(){
+ if(!ST)return'<p class="mut">Lese Einstellungen …</p>';
+ const state=(k,x)=>k==='game'?(x.ok?['on','gefunden']:['red','nicht gefunden']):k==='docs'?(x.ok?['on',x.games===1?'1 Partie gefunden':`${x.games} Partien gefunden`]:['red','keine Spielstände gefunden']):!x.own?['on','automatisch']:x.ok?['warn','fest gewählt, neuere werden nicht geladen']:['red','Datei nicht mehr da'];
+ const msg=setMsg||ST.error;
+ return(ST.game.ok?'':`<div class="note"><b>${ST.searching?'Das Tool sucht Anno 117 auf deinem PC.':'Anno 117 wurde nicht gefunden.'}</b> ${ST.searching?'Sobald es gefunden ist, geht es von allein los. Du kannst den Ordner auch selbst wählen.':ST.game.found.length?'Nimm einen der Vorschläge oder wähle den Ordner selbst.':'Wähle den Ordner, in dem das Spiel installiert ist. Danach geht es sofort los.'}</div>`)+
+ (msg?`<div class="note" role="alert"><span class="s3">${esc(msg)}</span></div>`:'')+
+ who()+CHOICE.map(([k,name,help,btn])=>{const x=ST[k],[dot,text]=state(k,x);return`<section class="note set"><h3>${name}</h3><span class="st"><i class="dot ${dot}"></i>${text}</span><code>${x.path?esc(x.path):k==='save'?'neuester Spielstand':'–'}</code><small class="mut">${help}</small>${sug(k,x)}<div class="seg"><button data-set="${k}" ${setBusy?'disabled':''}>${setBusy===k?'Einen Moment …':btn}</button>${x.own?`<button data-set="${k}" data-auto="1" ${setBusy?'disabled':''}>Wieder automatisch</button>`:''}</div></section>`}).join('')+
+ `<div class="seg"><button data-find="1" ${ST.searching?'disabled':''}>${ST.searching?'Suche läuft …':'Alle Laufwerke durchsuchen'}</button></div><p class="mut find" role="status">${ST.searching?esc(ST.where):found?'Suche fertig. '+(ST.game.found.length+ST.docs.found.length>2?'Alle Fundorte stehen oben als Vorschlag.':'Keine weiteren Orte gefunden.'):''}</p>`;
+}
+// More places as suggestions, without the one already in use
+const sug=(k,x)=>{const l=(x.found||[]).filter(f=>f.path.toLowerCase()!==x.path.toLowerCase());
+ return l.length?`<ul class="sug"><li class="mut">${x.ok?'Auch gefunden':'Vorschläge'}</li>${l.map(f=>`<li><code>${esc(f.path)}</code>${f.games?`<small class="mut">${f.games===1?'1 Partie':f.games+' Partien'}, zuletzt gespielt ${day(f.time)}</small>`:''}<button data-set="${k}" data-path="${esc(f.path)}" ${setBusy?'disabled':''}>Übernehmen</button></li>`).join('')}</ul>`:''};
+const day=t=>'am '+new Date(t*1000).toLocaleDateString('de-DE');
+let found=false,polling=false;
+async function watchSearch(){
+ if(polling)return;polling=true;
+ while(ST?.searching){await new Promise(r=>setTimeout(r,700));
+  try{ST=await(await fetch('/api/settings')).json()}catch(e){break}
+  if(M.setup&&ST.game.ok){location.reload();return}
+  if(!ST.searching)found=true;
+  if(tab==='set')draw()}
+ polling=false;
+}
+async function loadSettings(){try{ST=await(await fetch('/api/settings')).json()}catch(e){}if(tab==='set')draw(true);watchSearch()}
+async function find(){found=false;setMsg='';await fetch('/api/settings?what=game&search=1',{method:'POST'});loadSettings()}
+async function choose(k,auto,path){
+ setBusy=k;setMsg='';draw(true);
+ try{const r=await(await fetch(`/api/settings?what=${k}&auto=${auto?1:0}`,{method:'POST',body:path||''})).json();
+  if(r.changed){location.hash='settings';location.reload();return}setMsg=r.error||''}catch(e){setMsg='Das Tool antwortet nicht. Bitte Anno 117 - Consultant neu starten.'}
+ setBusy='';draw(true);
+}
+function draw(force){
+ if(tab==='set'){const v=$('#view');if(S)head();else mark();const h=settings();if(force||v.dataset.h!==tab+h){v.innerHTML=h;v.dataset.h=tab+h}return}
+ if(!S)return;
+ head();const v=$('#view');
+ if(tab==='plan'){if(force||!$('#po')||planKey!==pkey()){v.innerHTML=plan();bindPlan()}return}
+ if(tab==='goods'){
+  if(!$('#q')){v.innerHTML='<input id="q" type="search" placeholder="Ware suchen" aria-label="Ware suchen" style="margin-bottom:10px"><div id="gt"></div>';$('#q').value=filter;$('#q').oninput=e=>{filter=e.target.value;draw()}}
+  const h=goods();if($('#gt').dataset.h!==h){$('#gt').innerHTML=h;$('#gt').dataset.h=h}return
+ }
+ const h={rec,pop,spec,god,land,trade}[tab]();if(force||v.dataset.h!==tab+h){v.innerHTML=h;v.dataset.h=tab+h}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(M?.setup&&b.dataset.t!=='set')return;tab=b.dataset.t;mark();keep();if(tab==='set'){setMsg='';loadSettings()}$('#view').innerHTML='';draw(true)});
+async function tick(){
+ try{const r=await fetch('/api/state');S=await r.json();at=Date.now();track()}catch(e){$('#d1').className='dot';$('#t1').textContent='Das Tool läuft nicht mehr. Bitte Anno 117 - Consultant neu starten.';setTimeout(tick,3000);return}
+ draw();setTimeout(tick,S.save&&S.pipe.last&&!S.mismatch?30000:3000)/* more often while connecting */;
+}
+(async()=>{M=await(await fetch('/api/meta')).json();
+ if(M.setup||location.hash==='#settings'){history.replaceState(null,'','/');tab='set';mark();loadSettings()}
+ if(M.setup){$('#t1').textContent='Spielordner fehlt';$('#t2').parentNode.style.visibility='hidden';document.querySelectorAll('nav button').forEach(b=>b.disabled=b.dataset.t!=='set');return}
+ tick();setInterval(()=>{if(S)head()},5000)})();
+</script></body></html>

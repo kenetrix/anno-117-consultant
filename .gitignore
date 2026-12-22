@@ -1,0 +1,7 @@
+# Build output
+/target/
+*.exe
+
+# Backups and local cache
+/*backup*/
+/cache/
